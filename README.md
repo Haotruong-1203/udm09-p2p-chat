@@ -1,9 +1,9 @@
 # UDM_09 Ứng dụng chat P2P qua mạng LAN
 
 ## Giới thiệu dự án
--Tên đề tài: Ứng dụng Chat Peer-to-Peer (P2P) không dùng sever trung tâm.<br>
--Nền tảng: Desktop App(Python).<br>
--Video demo:
+- Tên đề tài: Ứng dụng Chat Peer-to-Peer (P2P) không dùng sever trung tâm.<br>
+- Nền tảng: Desktop App(Python).<br>
+- Video demo:
 
 ## Thành viên nhóm
 | STT | Họ và tên | MSSV | Tài khoản GitHub | Vai trò / Công việc |
@@ -49,8 +49,20 @@
 ├── DOCX/                  # Báo cáo đồ án
 ├── PPTX/                  # Slide thuyết trình
 └── Extra/                 # Sơ đồ, cấu hình mẫu, log/ảnh/video kiểm thử
+```
 
 ## Môi trường
--Python
--Thư viện: Standard library (socket, threading, json, struct, queue, sqlite3, tkinter, logging) + Pillow (nếu xử lý/resize avatar).<br>
--Mạng: Các thiết bị/tiến trình nằm trong cùng mạng LAN (hoặc chạy nhiều tiến trình riêng biệt trên cùng máy để test cục bộ).<br>
+- Python: 3.10+
+- Thư viện: Standard library (socket, threading, json, struct, queue, sqlite3, tkinter, logging) + Pillow (nếu xử lý/resize avatar).<br>
+- Mạng: Các thiết bị/tiến trình nằm trong cùng mạng LAN (hoặc chạy nhiều tiến trình riêng biệt trên cùng máy để test cục bộ).<br>
+
+## Cấu hình
+- Các tham số mạng không hard-code cố định một máy; chỉnh trong Code/config.py hoặc qua giao diện/tham số khởi chạy:<br>
+  * HOST / BIND_IP (ví dụ 0.0.0.0)<br>
+  * TCP_PORT (cổng lắng nghe của peer; có thể chọn tự động hoặc nhập tay)<br>
+  * UDP_DISCOVERY_PORT (ví dụ 54545)<br>
+  * SOCKET_TIMEOUT (giây)<br>
+  * LOG_PATH / DB_PATH<br>
+
+
+
