@@ -8,7 +8,7 @@
 ## Thành viên nhóm
 | STT | Họ và tên | MSSV | Tài khoản GitHub | Vai trò / Công việc |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | La Chí Hoàng | MSSV | @user1 |  |
+| 1 | La Chí Hoàng | MSSV | hoang113ne! |  |
 | 2 | Trương Công Hào | MSSV | @user2 |  |
 | 3 | Trần Văn Đức | MSSV | @user3 |  |
 | 4 | Trần Văn Hiến | MSSV | @user4 |  |
