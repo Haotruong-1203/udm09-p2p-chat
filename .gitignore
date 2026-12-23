@@ -37,3 +37,8 @@ desktop.ini
 ~$*.pptx
 ~$*.xlsx
 
+data/
+*.db-journal
+*.db-wal
+*.db-shm
+
