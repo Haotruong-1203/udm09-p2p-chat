@@ -50,4 +50,7 @@
 ├── PPTX/                  # Slide thuyết trình
 └── Extra/                 # Sơ đồ, cấu hình mẫu, log/ảnh/video kiểm thử
 
-
+## Môi trường
+-Python
+-Thư viện: Standard library (socket, threading, json, struct, queue, sqlite3, tkinter, logging) + Pillow (nếu xử lý/resize avatar).<br>
+-Mạng: Các thiết bị/tiến trình nằm trong cùng mạng LAN (hoặc chạy nhiều tiến trình riêng biệt trên cùng máy để test cục bộ).<br>
