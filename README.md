@@ -9,11 +9,11 @@
 | STT | Họ và tên | MSSV | Tài khoản GitHub | Vai trò / Công việc |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | La Chí Hoàng | MSSV | hoang113ne! |  |
-| 2 | Trương Công Hào | MSSV | @user2 |  |
-| 3 | Trần Văn Đức | MSSV | @user3 |  |
-| 4 | Trần Văn Hiến | MSSV | @user4 |  |
-| 5 | Trần Quang Trí Nguyên | MSSV | @user5 |  |
-| 6 | Nguyễn Lê Như Huỳnh | MSSV | @user6 |  |
+| 2 | Trương Công Hào | MSSV | haotruong-1203 |  |
+| 3 | Trần Văn Đức | MSSV | tranvanduc21092k6-netizen |  |
+| 4 | Trần Văn Hiến | MSSV | TranVanHien2913 |  |
+| 5 | Trần Quang Trí Nguyên | MSSV | tringuyen-uth |  |
+| 6 | Nguyễn Lê Như Quỳnh | MSSV | nguyenlequynh17-prog |  |
 
 ## Chức năng chính
 * **Giao tiếp P2P trực tiếp:** Các peer tự khám phá nhau trong LAN (UDP broadcast) và trao đổi trực tiếp qua TCP socket, không dùng server trung tâm chuyển tiếp tin nhắn.<br>
