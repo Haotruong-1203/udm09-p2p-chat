@@ -3,6 +3,7 @@ import time
 import uuid
 
 FIELDS = {
+    # gói tin nhán cuộc trò chuyện.
     "chat": {
         "message_id": str,
         "sender_id": str,
@@ -13,12 +14,42 @@ FIELDS = {
         "forwarded_from": (str, type(None)),
         "timestamp": (int, float),
     },
+    # gói tin chào hỏi khi phát hiện peer.
     "hello": {
         "sender_id": str,
         "sender_name": str,
         "avatar": str,
         "tcp_port": int,
     },
+    # gói tin thông báo ngắt kết nối.
+    "bye":{
+        "sender_id": str,
+        "reason": (str, type(None)),
+    },
+    # gói tin xác nhận trạng thái nhận/xử lý gói tin.
+    "ack":{
+        "message_id": str,
+        "sender_id": str,
+        "status": str,
+    },
+    # gói tin yêu cầu gửi dữ liệu ảnh đại diện.
+    "avatar_req":{
+        "sender_id": str,
+        "avatar_hash": str,
+    },
+    # gói tin phản hồi kèm dũ liệu ảnh đại diện.
+    "avatar_res":{
+        "sender_id": str,
+        "avatar_hash": str,
+        "image_format": bytes,
+        "image_data": bytes,
+    },
+    # gói tin báo lỗi không hợp lệ hoặc xử lý thất bại.
+    "error":{
+        "sender_id": str,
+        "error_code": int,
+        "error_message": str,
+    }
 }
 
 
@@ -36,20 +67,3 @@ def make_chat(me, content, reply_to=None, forwarded_from=None):
     }
 
 
-def make_hello(me):
-    return {"type": "hello", **me}
-
-
-def encode(msg: dict) -> bytes:
-    return (json.dumps(msg, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def decode(line: bytes) -> dict | None:
-    try:
-        msg = json.loads(line.decode("utf-8"))
-        fields = FIELDS[msg["type"]]
-        if all(key in msg and isinstance(msg[key], kind) for key, kind in fields.items()):
-            return msg
-    except (ValueError, KeyError, TypeError, RecursionError):
-        pass
-    return None
