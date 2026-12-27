@@ -3,11 +3,15 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
-    QMainWindow, QMenu, QPushButton, QSplitter, QVBoxLayout, QWidget,
+    QMainWindow, QMenu, QPushButton, QSplitter, QVBoxLayout, QWidget, QFrame, QScrollArea, QWidgetAction,
 )
 from chat_view import ChatView
 
-EMOJIS = ["😀", "😂", "❤️", "👍", "🙏", "🎉", "🔥", "👌"]
+EMOJI_GROUPS = {
+    "Mặt cười": ["😀", "😃", "😄", "😁", "😅", "😂", "🤣", "😊", "🥰", "😎", "🤩", "🤔", "😴", "😭", "😡"],
+    "Cử chỉ": ["👍", "👎", "👌", "✌️", "🤞", "🤟", "👏", "🙌", "🤝", "🙏", "💪", "🫡"],
+    "Cảm xúc & biểu tượng": ["❤️", "🧡", "💛", "💚", "💙", "💜", "🔥", "✨", "🎉", "💯", "🚀", "📌", "✅", "❌"],
+}
 
 
 class MainWindow(QMainWindow):
@@ -144,6 +148,40 @@ class MainWindow(QMainWindow):
 
     def _open_emoji(self):
         menu = QMenu(self)
-        for e in EMOJIS:
-            menu.addAction(e).triggered.connect(lambda _=False, x=e: self.chat.input.insert(x))
+
+        panel = QWidget(menu)
+        lay = QVBoxLayout(panel)
+        lay.setContentsMargins(8, 8, 8, 8)
+        lay.setSpacing(6)
+
+        for title, items in EMOJI_GROUPS.items():
+            lbl = QLabel(title)
+            lbl.setStyleSheet("font-size: 11px; color: #64748B; font-weight: 600;")
+            lay.addWidget(lbl)
+
+            scroll = QScrollArea(panel)
+            scroll.setWidgetResizable(True)
+            scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+            scroll.setFixedHeight(42)
+            scroll.setFrameShape(QFrame.NoFrame)
+
+            row_w = QWidget()
+            row = QHBoxLayout(row_w)
+            row.setContentsMargins(0, 0, 0, 0)
+            row.setSpacing(4)
+
+            for e in items:
+                btn = QPushButton(e)
+                btn.setFixedSize(32, 32)
+                btn.setFlat(True)
+                btn.clicked.connect(lambda _=False, x=e, m=menu: (self.chat.input.insert(x), m.close()))
+                row.addWidget(btn)
+
+            scroll.setWidget(row_w)
+            lay.addWidget(scroll)
+
+        action = QWidgetAction(menu)
+        action.setDefaultWidget(panel)
+        menu.addAction(action)
         menu.exec(self.cursor().pos())
